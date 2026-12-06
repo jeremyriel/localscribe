@@ -23,7 +23,7 @@ from . import activity
 from .config import PATHS, SETTINGS, app_version
 from .console import CONSOLE
 
-GITHUB_REPO = "jeremyriel/localscribe"
+GITHUB_REPO = "TRAILblazer-Lab-UIC/localscribe"
 RELEASES_API = f"https://api.github.com/repos/{GITHUB_REPO}/releases/latest"
 RAW_VERSION_URL = f"https://raw.githubusercontent.com/{GITHUB_REPO}/main/VERSION"
 REPO_URL = f"https://github.com/{GITHUB_REPO}"

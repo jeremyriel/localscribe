@@ -23,12 +23,12 @@ Illinois Chicago. Learn more about the lab, its people and its work at
 
 A citation is appreciated but not required. GitHub's **Cite this repository**
 button (generated from
-[`CITATION.cff`](https://github.com/jeremyriel/localscribe/blob/main/CITATION.cff))
+[`CITATION.cff`](https://github.com/TRAILblazer-Lab-UIC/localscribe/blob/main/CITATION.cff))
 provides APA and BibTeX. For example:
 
 > Riel, J. (2026). *Local Scribe: Offline AI transcription and transcript
 > review for researchers* (Version 1.02) [Computer software]. UIC TRAILblazer
-> Lab. https://github.com/jeremyriel/localscribe
+> Lab. https://github.com/TRAILblazer-Lab-UIC/localscribe
 
 ```bibtex
 @software{riel_localscribe_2026,
@@ -37,14 +37,14 @@ provides APA and BibTeX. For example:
   version = {1.02},
   year    = {2026},
   organization = {UIC TRAILblazer Lab},
-  url     = {https://github.com/jeremyriel/localscribe}
+  url     = {https://github.com/TRAILblazer-Lab-UIC/localscribe}
 }
 ```
 
 ## Licence
 
 Local Scribe is released under the
-[MIT licence](https://github.com/jeremyriel/localscribe/blob/main/LICENSE),
+[MIT licence](https://github.com/TRAILblazer-Lab-UIC/localscribe/blob/main/LICENSE),
 copyright © 2026 Jeremy Riel, UIC TRAILblazer Lab. You may use, modify and
 redistribute it freely, including commercially, as long as the copyright notice
 and licence text are kept.
@@ -65,11 +65,11 @@ Silero VAD · the SCOWL word list ·
 [Space Grotesk](https://github.com/floriankarsten/space-grotesk) and
 [Lexend](https://www.lexend.com/) (SIL OFL).
 Full details are in
-[THIRD-PARTY-NOTICES.md](https://github.com/jeremyriel/localscribe/blob/main/THIRD-PARTY-NOTICES.md).
+[THIRD-PARTY-NOTICES.md](https://github.com/TRAILblazer-Lab-UIC/localscribe/blob/main/THIRD-PARTY-NOTICES.md).
 
 ## Contributing
 
 Bug reports, documentation fixes and pull requests are welcome on
-[GitHub](https://github.com/jeremyriel/localscribe). Please never include real
+[GitHub](https://github.com/TRAILblazer-Lab-UIC/localscribe). Please never include real
 participant recordings or transcripts in issues, tests or examples. Use the
 synthetic demo data in `demo/` instead.

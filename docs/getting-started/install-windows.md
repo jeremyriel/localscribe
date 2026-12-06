@@ -5,7 +5,7 @@
 
 ## 1. Download the installer
 
-1. Open the [latest release](https://github.com/jeremyriel/localscribe/releases/latest).
+1. Open the [latest release](https://github.com/TRAILblazer-Lab-UIC/localscribe/releases/latest).
 2. Under **Assets**, download `LocalScribe-<version>-Windows-x86_64.exe`.
 
 ## 2. Run the installer

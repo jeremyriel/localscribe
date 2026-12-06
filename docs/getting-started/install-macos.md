@@ -6,7 +6,7 @@ and an internet connection is needed for setup.
 
 ## 1. Download the disk image
 
-1. Open the [latest release](https://github.com/jeremyriel/localscribe/releases/latest).
+1. Open the [latest release](https://github.com/TRAILblazer-Lab-UIC/localscribe/releases/latest).
 2. Under **Assets**, download `LocalScribe-<version>-macOS-arm64.dmg`.
 
 ## 2. Install

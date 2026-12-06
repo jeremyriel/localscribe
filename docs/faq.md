@@ -108,5 +108,5 @@ Use GitHub's **Cite this repository** button (from `CITATION.cff`), or see
 [About](about.md#citing-local-scribe).
 
 **How do I report a bug or request a feature?**
-Open an issue on [GitHub](https://github.com/jeremyriel/localscribe/issues).
+Open an issue on [GitHub](https://github.com/TRAILblazer-Lab-UIC/localscribe/issues).
 Never attach real recordings or transcripts.

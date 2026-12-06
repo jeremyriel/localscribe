@@ -6,7 +6,7 @@ for setup.
 
 ## 1. Download the AppImage
 
-1. Open the [latest release](https://github.com/jeremyriel/localscribe/releases/latest).
+1. Open the [latest release](https://github.com/TRAILblazer-Lab-UIC/localscribe/releases/latest).
 2. Under **Assets**, download `LocalScribe-<version>-Linux-x86_64.AppImage`.
 
 ## 2. Make it executable and run it

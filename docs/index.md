@@ -44,7 +44,7 @@ every word. Recordings are never uploaded to a transcription service.
     **synthetic demo project**: a fictional community-garden study voiced by
     computer text-to-speech. No real participant data appears anywhere. You
     can make the same recordings with
-    [`demo/make_demo_audio.py`](https://github.com/jeremyriel/localscribe/tree/main/demo).
+    [`demo/make_demo_audio.py`](https://github.com/TRAILblazer-Lab-UIC/localscribe/tree/main/demo).
 
 ---
 

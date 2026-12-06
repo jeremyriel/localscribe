@@ -63,4 +63,4 @@ Everything can be operated from the keyboard.
 Live status messages, such as saving, progress and toasts, are announced
 politely, and the waveform announces its playback position. Report any problem
 you find through
-[GitHub issues](https://github.com/jeremyriel/localscribe/issues).
+[GitHub issues](https://github.com/TRAILblazer-Lab-UIC/localscribe/issues).

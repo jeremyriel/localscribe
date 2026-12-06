@@ -28,4 +28,4 @@ on the **About** page and in the window title and console banner.
   once-per-launch check.
 
 All releases, with installers and notes, are on the
-[Releases page](https://github.com/jeremyriel/localscribe/releases).
+[Releases page](https://github.com/TRAILblazer-Lab-UIC/localscribe/releases).
