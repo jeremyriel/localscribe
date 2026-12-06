@@ -81,9 +81,11 @@ OpenAI released the original Whisper models under the MIT licence.
 | Asset | Licence | Where |
 |---|---|---|
 | Space Grotesk SemiBold (The Space Grotesk Project Authors) | SIL Open Font License 1.1 | `app/static/fonts/SpaceGrotesk-600.woff2`; licence text at `app/static/fonts/SpaceGrotesk-OFL.txt` |
+| Lexend (The Lexend Project Authors), variable | SIL Open Font License 1.1 | `app/static/fonts/Lexend-Variable.woff2`; licence text at `app/static/fonts/Lexend-OFL.txt` |
 
 Space Grotesk is bundled inside the application and served from the local
-machine. It is used only for the wordmark and headings. Body text uses the
+machine. Space Grotesk is used only for the wordmark and headings. Lexend is used only when
+**Settings > Accessibility and display > Use the Lexend reading font** is on. Body text uses the
 reader's own system font stack, and the interface loads no external fonts,
 scripts, stylesheets or images.
 

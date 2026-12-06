@@ -212,6 +212,14 @@ async def on_shutdown() -> None:
 # Shared template context
 # ---------------------------------------------------------------------------
 
+def _text_size(value) -> int:
+    """Transcript text size as a whole percentage, clamped to the slider range."""
+    try:
+        return max(80, min(200, int(round(float(value)))))
+    except (TypeError, ValueError):
+        return 100
+
+
 def base_context(request: Request, **extra) -> dict:
     context = {
         "request": request,
@@ -223,6 +231,8 @@ def base_context(request: Request, **extra) -> dict:
         "low_confidence": LOW_CONFIDENCE,
         "update": update_check.state(),
         "sensitivity_labels": SENSITIVITY_LABELS,
+        "readable_font": bool(SETTINGS.get("readable_font")),
+        "editor_text_size": _text_size(SETTINGS.get("editor_text_size")),
     }
     context.update(extra)
     return context

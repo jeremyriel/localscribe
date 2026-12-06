@@ -13,6 +13,16 @@
   src: url("/static/fonts/SpaceGrotesk-600.woff2") format("woff2");
 }
 
+/* Lexend: optional reading font (Settings > Accessibility and display). A
+   variable font, so one file covers every weight. Bundled, never fetched. */
+@font-face {
+  font-family: "Lexend";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/static/fonts/Lexend-Variable.woff2") format("woff2");
+}
+
 :root {
   --paper: #f5f7fb;
   --surface: #ffffff;
@@ -920,3 +930,26 @@ body.console-open .toasts { bottom: calc(var(--console-h) + 1rem); }
 .about-hero .about-tagline { margin: 0 0 .2rem; color: #cfe9e3; }
 .about-hero .muted { color: #a9b6c4; }
 .about-hero img { border-radius: 16px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .12); }
+
+/* ------------------------------------------------ accessibility and display */
+
+/* The reading font replaces both the UI and heading faces, so the whole
+   interface reads consistently. Monospace (timestamps, code) is kept. */
+body.font-readable {
+  --sans: "Lexend", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --brand: "Lexend", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: var(--sans);
+  letter-spacing: .01em;
+}
+body.font-readable button, body.font-readable input,
+body.font-readable select, body.font-readable textarea { font-family: inherit; }
+
+/* Transcript text size: --editor-text-scale is set on <body> from the
+   editor_text_size setting and changed live by the A- / A+ buttons. */
+#segments { font-size: calc(1rem * var(--editor-text-scale, 1)); }
+.text-size { display: inline-flex; align-items: center; gap: .1rem; }
+.text-size output {
+  min-width: 3.2em; text-align: center; font-size: .8rem;
+  font-variant-numeric: tabular-nums; color: var(--ink-2);
+}
+.text-size .btn { font-weight: 700; min-width: 2.2rem; justify-content: center; }

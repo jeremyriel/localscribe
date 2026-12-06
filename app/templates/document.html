@@ -163,6 +163,13 @@
         <h2 style="margin:0">{{ 'English translation' if is_translation else 'Transcript' }}</h2>
         <span class="save-state" id="save-state">Saved</span>
         <div class="spacer"></div>
+        <div class="text-size" role="group" aria-label="Transcript text size">
+          <button type="button" class="btn btn-small btn-quiet" id="text-smaller"
+                  aria-label="Decrease transcript text size" title="Smaller text">A&minus;</button>
+          <output id="text-size-value" aria-live="polite">{{ editor_text_size }}%</output>
+          <button type="button" class="btn btn-small btn-quiet" id="text-larger"
+                  aria-label="Increase transcript text size" title="Larger text">A+</button>
+        </div>
         <button type="button" class="btn btn-small btn-quiet" id="find-toggle"
                 title="Find and replace (Ctrl+F)">Find</button>
         <button type="button" class="btn btn-small btn-quiet" id="jump-issue"
@@ -675,5 +682,6 @@
 <script src="/static/js/handoff.js"></script>
 <script src="/static/js/validation.js"></script>
 <script src="/static/js/tools.js"></script>
+<script src="/static/js/textsize.js"></script>
 {% endif %}
 {% endblock %}

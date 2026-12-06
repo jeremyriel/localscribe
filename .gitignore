@@ -52,3 +52,5 @@ desktop.ini
 # --- Transient files ------------------------------------------------------
 *.part
 *.tmp
+demo/capture/_video/
+demo/capture/_state.json

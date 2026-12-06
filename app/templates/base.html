@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="/static/icon/icon-180.png">
 <link rel="stylesheet" href="/static/css/app.css">
 </head>
-<body data-token="{{ instance_token }}" data-port="{{ port }}">
+<body data-token="{{ instance_token }}" data-port="{{ port }}"{% if readable_font %} class="font-readable"{% endif %} style="--editor-text-scale: {{ editor_text_size / 100 }}">
 
 <a class="skip-link" href="#main-content">Skip to main content</a>
 
