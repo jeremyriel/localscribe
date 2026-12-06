@@ -11,7 +11,7 @@ data.
 ## Get the demo recordings
 
 The recordings are in the repository's
-[`demo/media/`](https://github.com/jeremyriel/localscribe/tree/main/demo/media)
+[`demo/media/`](https://github.com/TRAILblazer-Lab-UIC/localscribe/tree/main/demo/media)
 folder. Download them from GitHub, or regenerate them on a Mac with
 `python3 demo/make_demo_audio.py`.
 

@@ -6,16 +6,13 @@
 #   pip install mkdocs-material
 #   mkdocs serve          # preview at http://127.0.0.1:8000
 #   mkdocs build --strict # static site in ./site, ready to host anywhere
-#
-# If the repository moves to the TRAILblazer Lab organisation, update repo_url
-# and repo_name below (and the links in README.md).
 
 site_name: Local Scribe
 site_description: Private, offline AI transcription, translation and transcript review for researchers.
 site_author: Jeremy Riel, UIC TRAILblazer Lab
 copyright: Copyright &copy; 2026 Jeremy Riel, UIC TRAILblazer Lab. MIT licence.
-repo_url: https://github.com/jeremyriel/localscribe
-repo_name: jeremyriel/localscribe
+repo_url: https://github.com/TRAILblazer-Lab-UIC/localscribe
+repo_name: TRAILblazer-Lab-UIC/localscribe
 edit_uri: edit/main/docs/
 
 theme:

@@ -14,7 +14,7 @@ in your web browser rather than its own window.
 ## 1. Get the code
 
 ```bash
-git clone https://github.com/jeremyriel/localscribe.git
+git clone https://github.com/TRAILblazer-Lab-UIC/localscribe.git
 cd localscribe
 ```
 

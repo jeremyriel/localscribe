@@ -111,6 +111,6 @@ top bar) shows detailed messages; set its filter to **Warnings and errors**.
    preview**, inspect it, and save the diagnostics JSON. It contains no
    transcript content or paths.
 2. Open an issue at
-   [github.com/jeremyriel/localscribe/issues](https://github.com/jeremyriel/localscribe/issues).
+   [github.com/TRAILblazer-Lab-UIC/localscribe/issues](https://github.com/TRAILblazer-Lab-UIC/localscribe/issues).
    Describe what happened, and attach the diagnostics file if you choose.
    **Never attach recordings or transcripts.**

@@ -104,4 +104,4 @@ Local Scribe is open source under the MIT licence. Reviewers can:
 Local Scribe is provided **"AS IS", without warranty of any kind**. The
 authors and the UIC TRAILblazer Lab are not liable for any data loss, data
 breach or other harm arising from installing, configuring or using the
-software. See the [LICENSE](https://github.com/jeremyriel/localscribe/blob/main/LICENSE).
+software. See the [LICENSE](https://github.com/TRAILblazer-Lab-UIC/localscribe/blob/main/LICENSE).

@@ -11,21 +11,21 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/jeremyriel/localscribe/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/jeremyriel/localscribe?color=1b3a6b&label=release"></a>
+  <a href="https://github.com/TRAILblazer-Lab-UIC/localscribe/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/TRAILblazer-Lab-UIC/localscribe?color=1b3a6b&label=release"></a>
   <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-1b3a6b"></a>
   <img alt="Windows, macOS, Linux" src="https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-0d1b2a">
   <a href="docs/accessibility.md"><img alt="WCAG 2.1 AA tested" src="https://img.shields.io/badge/WCAG%202.1-AA%20tested-2ec4a6"></a>
-  <a href="https://github.com/jeremyriel/localscribe/actions/workflows/regression.yml"><img alt="Regression tests" src="https://github.com/jeremyriel/localscribe/actions/workflows/regression.yml/badge.svg"></a>
+  <a href="https://github.com/TRAILblazer-Lab-UIC/localscribe/actions/workflows/regression.yml"><img alt="Regression tests" src="https://github.com/TRAILblazer-Lab-UIC/localscribe/actions/workflows/regression.yml/badge.svg"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/jeremyriel/localscribe/releases/latest/download/LocalScribe-1.02-Windows-x86_64.exe"><strong>⬇ Windows</strong></a>
+  <a href="https://github.com/TRAILblazer-Lab-UIC/localscribe/releases/latest/download/LocalScribe-1.02-Windows-x86_64.exe"><strong>⬇ Windows</strong></a>
   &nbsp;·&nbsp;
-  <a href="https://github.com/jeremyriel/localscribe/releases/latest/download/LocalScribe-1.02-macOS-arm64.dmg"><strong>⬇ macOS (Apple Silicon)</strong></a>
+  <a href="https://github.com/TRAILblazer-Lab-UIC/localscribe/releases/latest/download/LocalScribe-1.02-macOS-arm64.dmg"><strong>⬇ macOS (Apple Silicon)</strong></a>
   &nbsp;·&nbsp;
-  <a href="https://github.com/jeremyriel/localscribe/releases/latest/download/LocalScribe-1.02-Linux-x86_64.AppImage"><strong>⬇ Linux</strong></a>
+  <a href="https://github.com/TRAILblazer-Lab-UIC/localscribe/releases/latest/download/LocalScribe-1.02-Linux-x86_64.AppImage"><strong>⬇ Linux</strong></a>
   <br>
-  <sub><a href="docs/getting-started/index.md">Installation guide</a> · <a href="https://github.com/jeremyriel/localscribe/releases/latest">All releases</a> · <a href="docs/index.md">Documentation</a></sub>
+  <sub><a href="docs/getting-started/index.md">Installation guide</a> · <a href="https://github.com/TRAILblazer-Lab-UIC/localscribe/releases/latest">All releases</a> · <a href="docs/index.md">Documentation</a></sub>
 </p>
 
 <p align="center">
