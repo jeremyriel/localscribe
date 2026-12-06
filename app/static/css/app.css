@@ -1,7 +1,7 @@
 /* Local Scribe stylesheet.
    Entirely local: no CDN, no remote web fonts, no external requests of any kind.
-   Brand: "Chain of Custody" (see branding/BRAND.md) -- cool paper, deep navy
-   ink and accent, with a mint signal colour taken from the padlock icon.
+   Palette: cool paper, deep navy ink and accent, with a mint signal colour
+   taken from the padlock icon.
    The only bundled typeface is Space Grotesk (SIL OFL, app/static/fonts/),
    used for the wordmark and headings; body text uses the system stack. */
 

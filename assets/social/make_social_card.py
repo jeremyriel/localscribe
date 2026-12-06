@@ -26,7 +26,7 @@ LOGO = ROOT / "assets" / "icon" / "icon-1024.png"
 
 W, H = 1280, 640
 
-# "Chain of Custody" brand palette (branding/BRAND.md).
+# Brand palette, matching app/static/css/app.css.
 NAVY = (13, 27, 42, 255)
 NAVY_2 = (19, 36, 58, 255)
 LINE = (42, 63, 90, 255)

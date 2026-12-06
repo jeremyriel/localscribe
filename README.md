@@ -158,4 +158,3 @@ the validators of the data.
 - **Licence:** [MIT](LICENSE), © 2026 Jeremy Riel, UIC TRAILblazer Lab. Third-party components are in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 - **Contribute:** issues and pull requests are welcome. Please never include real recordings or transcripts; use [`demo/`](demo/).
 - **Version:** 1.02 ([versioning and release history](docs/reference/versioning.md)).
-- **Brand:** [brand guide](branding/BRAND.md) and [all 20 concepts](branding/concepts.html).

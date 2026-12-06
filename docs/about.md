@@ -73,9 +73,3 @@ Bug reports, documentation fixes and pull requests are welcome on
 [GitHub](https://github.com/jeremyriel/localscribe). Please never include real
 participant recordings or transcripts in issues, tests or examples. Use the
 synthetic demo data in `demo/` instead.
-
-## Brand
-
-The "Chain of Custody" identity (a padlock holding a waveform) and its logo
-files are described in the
-[brand guide](https://github.com/jeremyriel/localscribe/blob/main/branding/BRAND.md).

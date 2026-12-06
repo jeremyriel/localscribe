@@ -1,4 +1,4 @@
-"""Generate Local Scribe's icon set from the "Chain of Custody" mark.
+"""Generate Local Scribe's icon set from the padlock-and-waveform mark.
 
 The mark is a padlock whose body holds a waveform: recordings stay locked on
 your own computer. It is drawn on a 64-unit grid, in two forms that share
@@ -9,8 +9,8 @@ exactly the same geometry:
   SVG renderer is needed.
 
 Run:  .venv/bin/python assets/icon/make_icons.py   (Windows: .venv/Scripts/python.exe)
-Outputs go to app/static/icon/ and assets/icon/. The palette and the
-concept's rationale are in branding/BRAND.md.
+Outputs go to app/static/icon/ and assets/icon/. The colours match the
+palette in app/static/css/app.css.
 """
 
 from __future__ import annotations

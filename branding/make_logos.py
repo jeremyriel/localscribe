@@ -24,7 +24,7 @@ sys.path.insert(0, str(ROOT / "assets" / "icon"))
 import make_icons as mk  # noqa: E402  (shared mark geometry and colours)
 
 OUT = HERE / "logo"
-WORD_FONT = HERE / "fonts" / "SpaceGrotesk-600.woff2"
+WORD_FONT = ROOT / "app" / "static" / "fonts" / "SpaceGrotesk-600.woff2"
 TAG_FONT = HERE / "fonts" / "Inter-400.woff2"
 
 NAVY, MINT = mk.NAVY, mk.MINT
