@@ -258,6 +258,9 @@ body.console-open .page { padding-bottom: calc(var(--console-h) + 2rem); }
 .btn-small { padding: .3rem .6rem; font-size: .84rem; }
 /* At 320 CSS px (400% zoom) a one-line label can be wider than the screen. */
 @media (max-width: 480px) { .btn { white-space: normal; max-width: 100%; } }
+/* Buttons in a row wrap their label instead of overflowing when the text is
+   enlarged (WCAG 1.4.4 / 1.4.10); with room to spare they stay on one line. */
+.row > .btn { white-space: normal; max-width: 100%; }
 .btn-big {
   padding: .8rem 1.5rem; font-size: 1.02rem; border-radius: 8px;
 }
