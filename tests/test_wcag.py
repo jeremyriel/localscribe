@@ -435,6 +435,16 @@ def run(playwright, app: Instance) -> None:
     _seg_tools_clear_of_text(page, "1280px, default text size")
     _open_all_details(page)
     _axe(page, "document editor (all tool panels open)")
+    # Functional regression: findings rendered by a scan must be actionable
+    # without reloading (their buttons were once left disabled).
+    page.fill("#deid-custom-patterns", r"Role word: \b(coordinate|programme)\b")
+    page.click("#deid-scan")
+    page.wait_for_selector("#deid-items button", timeout=10000)
+    page.wait_for_timeout(300)
+    check("de-identification findings can be replaced or skipped right after a scan",
+          page.locator("#deid-items button").count() > 0
+          and page.locator("#deid-items button:disabled").count() == 0)
+    _axe(page, "document editor (de-identification findings listed)")
     page.keyboard.press("Control+f")
     page.wait_for_timeout(200)
     if page.locator("#findbar:not([hidden])").count():
