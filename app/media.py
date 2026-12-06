@@ -158,7 +158,7 @@ def probe(path: str | Path, display_name: str | None = None) -> MediaInfo:
             path=str(p),
             filename=shown,
             size_bytes=p.stat().st_size,
-            container=getattr(container.format, "name", "unknown"),
+            container=friendly_container(getattr(container.format, "name", "unknown"), shown),
             duration=duration,
             has_audio=bool(astreams),
             has_video=bool(vstreams),
@@ -352,6 +352,20 @@ def write_waveform_cache(path: str | Path, dest: str | Path, duration: float | N
     dest_p.parent.mkdir(parents=True, exist_ok=True)
     dest_p.write_text(json.dumps(data), encoding="utf-8")
     return dest_p
+
+
+def friendly_container(format_name: str, filename: str = "") -> str:
+    """A readable container name for FFmpeg's demuxer name.
+
+    One demuxer often covers a family of formats, so FFmpeg reports
+    "mov,mp4,m4a,3gp,3g2,mj2" for an .m4a. Prefer the entry matching the
+    file's extension ("m4a"), otherwise the first entry ("mov").
+    """
+    names = [n.strip() for n in str(format_name or "").split(",") if n.strip()]
+    if not names:
+        return "unknown"
+    ext = Path(filename).suffix.lower().lstrip(".")
+    return ext if ext in names else names[0]
 
 
 def describe(info: MediaInfo) -> str:

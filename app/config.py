@@ -431,6 +431,24 @@ SETTINGS_SCHEMA = [
         ],
     },
     {
+        "id": "display",
+        "section": "application",
+        "title": "Accessibility and display",
+        "blurb": "Reading comfort on this computer. These change only how the interface looks, never transcript content or exports.",
+        "fields": [
+            _f("readable_font", "Use the Lexend reading font", "bool", False,
+               "Switches the whole interface, including transcript text, to "
+               "Lexend: a free typeface designed to reduce visual stress and "
+               "improve reading fluency. Lexend is bundled with Local Scribe, so "
+               "nothing is downloaded."),
+            _f("editor_text_size", "Transcript text size (%)", "slider", 100,
+               "Size of the transcript text in the editor, relative to the "
+               "normal size. The A− and A+ buttons above each transcript change "
+               "the same value. Your browser's own zoom also still works.",
+               min=80, max=200, step=10),
+        ],
+    },
+    {
         "id": "privacy",
         "section": "privacy",
         "title": "Privacy and network",

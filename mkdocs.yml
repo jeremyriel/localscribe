@@ -1,0 +1,122 @@
+# Documentation site for Local Scribe.
+#
+# The Markdown in docs/ reads fine on GitHub as-is. To build it as a website
+# (for a domain or subdomain later):
+#
+#   pip install mkdocs-material
+#   mkdocs serve          # preview at http://127.0.0.1:8000
+#   mkdocs build --strict # static site in ./site, ready to host anywhere
+#
+# If the repository moves to the TRAILblazer Lab organisation, update repo_url
+# and repo_name below (and the links in README.md).
+
+site_name: Local Scribe
+site_description: Private, offline AI transcription, translation and transcript review for researchers.
+site_author: Jeremy Riel, UIC TRAILblazer Lab
+copyright: Copyright &copy; 2026 Jeremy Riel, UIC TRAILblazer Lab. MIT licence.
+repo_url: https://github.com/jeremyriel/localscribe
+repo_name: jeremyriel/localscribe
+edit_uri: edit/main/docs/
+
+theme:
+  name: material
+  logo: assets/brand/mark.svg
+  favicon: assets/brand/mark.svg
+  font: false            # no Google Fonts: the site, like the app, makes no third-party font requests
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  features:
+    - navigation.instant
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - navigation.indexes
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - toc.follow
+
+extra_css:
+  - assets/brand/site.css
+
+plugins:
+  - search
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.keys
+  - pymdownx.tabbed:
+      alternate_style: true
+
+not_in_nav: |
+  design-records/*
+
+nav:
+  - Home: index.md
+  - Getting started:
+      - getting-started/index.md
+      - Install on Windows: getting-started/install-windows.md
+      - Install on macOS: getting-started/install-macos.md
+      - Install on Linux: getting-started/install-linux.md
+      - Run from source: getting-started/install-from-source.md
+      - First run and models: getting-started/first-run.md
+      - 10-minute walkthrough: getting-started/quickstart.md
+  - Guides:
+      - guides/index.md
+      - Projects: guides/projects.md
+      - Adding recordings: guides/adding-recordings.md
+      - Transcribing: guides/transcribe.md
+      - Languages and translation: guides/languages-and-translation.md
+      - The transcript editor: guides/editor.md
+      - Speakers: guides/speakers.md
+      - Find, replace and proofreading: guides/find-replace-and-proofreading.md
+      - Review Mode: guides/review-mode.md
+      - Comments and offline handoff: guides/comments-and-offline-handoff.md
+      - De-identification assistance: guides/de-identification.md
+      - Validation sign-off: guides/validation.md
+      - Re-timestamp and export: guides/retimestamp-and-exports.md
+      - Vocabulary profiles: guides/vocabulary-profiles.md
+      - Project archives and import: guides/archives-and-import.md
+      - Recovery snapshots: guides/recovery-snapshots.md
+      - Box Sync backup: guides/box-sync-backup.md
+      - Activity and diagnostics: guides/activity-and-diagnostics.md
+      - Accessibility and display: guides/accessibility-and-display.md
+      - Keyboard shortcuts: guides/keyboard-shortcuts.md
+      - Hardware acceleration: guides/hardware-acceleration.md
+  - Reference:
+      - reference/index.md
+      - Settings reference: reference/settings.md
+      - Output files: reference/output-formats.md
+      - Supported input formats: reference/supported-formats.md
+      - Where files live: reference/file-locations.md
+      - Command-line options: reference/cli-options.md
+      - Language support boundary: reference/language-support.md
+      - .lsproj format: reference/lsproj-format.md
+      - .lsreview format: reference/lsreview-format.md
+      - Accessibility (WCAG 2.1 AA): accessibility.md
+      - Versioning and releases: reference/versioning.md
+      - Running the tests: reference/testing.md
+  - Research data and IRB: research/data-security-and-irb.md
+  - Troubleshooting: troubleshooting.md
+  - FAQ: faq.md
+  - About: about.md

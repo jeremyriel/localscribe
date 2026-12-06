@@ -1,0 +1,12 @@
+# Synthetic demo recording 2 of 3 (rendered as a video file to show video input).
+@title Maple Street Community Garden Study, interview 4
+INT | Samantha | This is interview four for the Maple Street Community Garden Study. Could you start by describing your role in the garden?
+P1 | Karen | Sure. I coordinate the volunteer schedule and the harvest share. Every Saturday we set up a table and give away whatever is ripe.
+INT | Samantha | Who usually comes to the harvest share?
+P1 | Karen | All sorts of people. Families from the apartments on Oak Avenue, a few retirees, and lately some students from the community college.
+P1 | Karen | Last season we gave away about four hundred pounds of produce, mostly kale, zucchini and tomatoes.
+INT | Samantha | How do you decide what to plant each year?
+P1 | Karen | We hold a planning meeting in January. People vote with little paper dots on a big chart, and we try to balance popular crops with things that grow well in our clay soil.
+INT | Samantha | Has the garden changed how you feel about the neighbourhood?
+P1 | Karen | Completely. Before, I knew maybe two neighbours by name. Now I can't walk to the corner store without stopping to chat about squash.
+INT | Samantha | Thank you so much. That's all my questions for today.

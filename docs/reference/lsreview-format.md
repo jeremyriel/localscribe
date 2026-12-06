@@ -1,4 +1,8 @@
-# Offline review handoff
+# .lsreview format (offline review packages)
+
+Step-by-step instructions are in the
+[Comments and offline handoff guide](../guides/comments-and-offline-handoff.md).
+This page specifies the package itself.
 
 An offline handoff is an explicit file exchange for one selected transcript; it
 does not create an account, contact a service, or synchronize changes in real

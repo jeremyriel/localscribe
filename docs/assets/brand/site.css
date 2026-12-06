@@ -1,0 +1,18 @@
+/* Local Scribe documentation site: navy and mint, matching the app. */
+:root, [data-md-color-scheme="default"] {
+  --md-primary-fg-color: #0d1b2a;
+  --md-primary-fg-color--light: #1b3a6b;
+  --md-primary-fg-color--dark: #08121c;
+  --md-accent-fg-color: #1b3a6b;
+  --md-typeset-a-color: #1b3a6b;
+}
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: #0d1b2a;
+  --md-accent-fg-color: #2ec4a6;
+  --md-typeset-a-color: #6fd8c3;
+  --md-default-bg-color: #0f1a27;
+}
+.md-header { box-shadow: inset 0 -3px 0 #2ec4a6; }
+.md-typeset img { border-radius: 8px; }
+.md-typeset img.shot { border: 1px solid #d5dce6; box-shadow: 0 6px 18px rgba(13, 27, 42, .08); }
+.md-typeset kbd { font-size: .8em; }

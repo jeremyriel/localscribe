@@ -1,0 +1,26 @@
+# Synthetic demo recording 1 of 3. Fictional people, places and study.
+# Format:  SPEAKER | voice | text      (blank lines and # comments ignored)
+# INT = interviewer, P1 / P2 = participants.
+@title Maple Street Community Garden Study, focus group 1
+INT | Samantha | Okay, we're recording. This is the Maple Street Community Garden Study, focus group one. Thank you both for being here today.
+INT | Samantha | Before we start, I'll remind you that you can skip any question, and we'll remove names from the transcript before analysis.
+P1 | Daniel | Sounds good. Happy to help.
+P2 | Moira | Yes, that's fine with me.
+INT | Samantha | Great. So, to start, could you tell me how the community garden got started?
+P1 | Daniel | Honestly, it began with three neighbours and a borrowed rototiller. My neighbour, Marisol Okafor, had the idea in the spring of twenty nineteen.
+P1 | Daniel | The lot behind Jefferson Elementary had been empty for years, so we asked the school if we could plant a few raised beds.
+P2 | Moira | And I joined about a month later. I saw the sign on the fence and just walked in, um, with a bag of seedlings.
+INT | Samantha | What kept you coming back?
+P2 | Moira | The people, mostly. You come for the tomatoes, but you stay for the conversations. It's the only place on the block where everyone actually talks to each other.
+P1 | Daniel | For me it was the composting. We built a vermicompost system with the fourth graders, and the kids were just fascinated by the worms.
+INT | Samantha | Tell me more about working with the school.
+P1 | Daniel | Well, the science teacher, Mr. Delgado, uses the garden for lessons on soil health and pollinators. Every Thursday afternoon his class comes out and measures the plants.
+P2 | Moira | The kids named the scarecrow Professor Beans. It's become a bit of a celebrity in the neighbourhood.
+INT | Samantha | That's wonderful. Have there been any challenges?
+P2 | Moira | Water, definitely. In August we were carrying buckets from the fire hydrant until the city approved a rain barrel permit.
+P2 | Moira | We also had help from Ngozi Adeyemi-Kowalczyk, who built the hugelkultur beds, and a beekeeper called Thaddeus Przybylski.
+P1 | Daniel | And funding. We applied for a small grant from the Lakeside Neighbourhood Fund, which paid for drip irrigation and a tool shed.
+INT | Samantha | If you could change one thing about the garden, what would it be?
+P2 | Moira | I'd want more benches, so older neighbours can sit and visit even if they're not gardening.
+P1 | Daniel | I'd love a small greenhouse, so we could start seeds in February instead of waiting for May.
+INT | Samantha | Thank you. That's a great place to pause. I'm going to stop the recording now.

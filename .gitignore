@@ -7,6 +7,9 @@ projects/
 *.lsreview
 # This deterministic, synthetic compatibility fixture contains no user data.
 !tests/fixtures/project-v1.lsproj
+# The documentation's demo project is synthetic (fictional people, text-to-speech
+# voices; see demo/README.md) and contains no user data.
+!demo/LocalScribe-Demo.lsproj
 
 # Application logs contain transcript text as it is produced, so they are
 # inside the same protected-data boundary.
@@ -52,3 +55,5 @@ desktop.ini
 # --- Transient files ------------------------------------------------------
 *.part
 *.tmp
+demo/capture/_video/
+demo/capture/_state.json

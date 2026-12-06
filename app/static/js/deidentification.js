@@ -124,6 +124,9 @@
     } finally {
       busy = false;
       scanButton.disabled = false;
+      // Findings were rendered while busy, so their Replace/Skip buttons were
+      // created disabled; enable them now that the scan has finished.
+      [...list.querySelectorAll('button')].forEach((button) => { button.disabled = false; });
     }
   });
 

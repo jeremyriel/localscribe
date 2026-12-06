@@ -2,18 +2,12 @@
 {% block title %}About - {{ app_name }}{% endblock %}
 
 {% block content %}
-<div class="page-head">
-  <div class="grow">
-    <div class="row" style="gap:.9rem; align-items:center">
-      <img src="/static/icon/icon.svg" alt="" width="54" height="54">
-      <div>
-        <h1 style="margin-bottom:.15rem">Local Scribe</h1>
-        <p class="muted small" style="margin:0">
-          Offline transcription and transcript validation for research
-          &middot; version {{ version }}
-        </p>
-      </div>
-    </div>
+<div class="about-hero">
+  <img src="/static/icon/icon.svg" alt="" width="72" height="72">
+  <div>
+    <h1>Local Scribe</h1>
+    <p class="about-tagline">Private, offline transcription and transcript review for research.</p>
+    <p class="muted small" style="margin:0">Version {{ version }} &middot; free and open source (MIT)</p>
   </div>
 </div>
 
@@ -21,11 +15,19 @@
   <h2>Credits</h2>
   <p>
     Local Scribe was created by <strong>Jeremy Riel</strong> at the
-    <strong>UIC TRAILblazer Lab</strong>, University of Illinois Chicago.
+    <strong>UIC TRAILblazer Lab</strong>, University of Illinois Chicago
+    (<span class="mono">www.trailblazerlab.org</span>).
   </p>
   <p class="small muted">
     Built for researchers who work with human-subjects recordings that cannot
-    be uploaded to a commercial transcription service.
+    be uploaded to a commercial transcription service. Source code, releases,
+    documentation and issue tracking are at
+    <span class="mono">github.com/jeremyriel/localscribe</span>.
+  </p>
+  <p class="small muted">
+    Links are shown as text rather than as clickable links on purpose: this
+    interface never loads or opens anything from the internet. Copy an address
+    into your own browser to visit it.
   </p>
 </div>
 

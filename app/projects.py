@@ -31,7 +31,7 @@ import unicodedata
 import uuid
 import zipfile
 from datetime import datetime, timezone
-from pathlib import Path
+from pathlib import Path, PurePath
 from uuid import uuid4
 
 from .config import PATHS, SETTINGS, app_version
@@ -485,12 +485,27 @@ def project_stats(slug: str) -> dict:
     }
 
 
+def _portable_media(media):
+    """Media facts without this computer's absolute path (keep only the file name).
+
+    Probing records where the file sat on disk, e.g. /Users/<name>/..., which
+    would otherwise travel inside every archive, snapshot and review package.
+    """
+    if not isinstance(media, dict) or not isinstance(media.get("path"), str):
+        return media
+    portable = dict(media)
+    portable["path"] = PurePath(media["path"].replace("\\", "/")).name
+    return portable
+
+
 def _redact_export_vocabulary(value):
-    """Remove prompt and hotword contents from archived provenance JSON."""
+    """Prepare archived JSON: remove prompt and hotword contents, and reduce
+    recorded media paths to file names so no local path leaves the computer."""
     if isinstance(value, dict):
         return {
             key: (
                 "[omitted]" if key in {"initial_prompt", "hotwords"}
+                else _redact_export_vocabulary(_portable_media(item)) if key == "media"
                 else _redact_export_vocabulary(item)
             )
             for key, item in value.items()
@@ -970,7 +985,7 @@ def export_project(
                 "document_id": d["id"],
                 "engine": _redact_export_vocabulary(d.get("engine", {})),
                 "provenance": _redact_export_vocabulary(d.get("provenance", {})),
-                "media": d.get("media", {}),
+                "media": _portable_media(d.get("media", {})),
                 "stats": d.get("stats", {}),
             }
             for d in documents

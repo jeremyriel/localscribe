@@ -8,6 +8,7 @@ from __future__ import annotations
 import asyncio
 from pathlib import Path
 
+from app.media import friendly_container
 from app.ranged import ranged_file
 
 FAILURES: list[str] = []
@@ -45,8 +46,20 @@ def test_media_byte_ranges():
           and response.headers.get("content-range") == f"bytes */{len(content)}")
 
 
+def test_friendly_container_names():
+    family = "mov,mp4,m4a,3gp,3g2,mj2"
+    check("a container family is shown as the file's own format",
+          friendly_container(family, "interview.m4a") == "m4a"
+          and friendly_container(family, "CLIP.MP4") == "mp4")
+    check("an unmatched extension falls back to the first family name",
+          friendly_container("matroska,webm", "session.mkv") == "matroska")
+    check("single names and missing names stay readable",
+          friendly_container("wav", "a.wav") == "wav" and friendly_container("", "") == "unknown")
+
+
 def main() -> int:
     test_media_byte_ranges()
+    test_friendly_container_names()
     if FAILURES:
         print(f"\n{len(FAILURES)} check(s) failed: {FAILURES}")
         return 1

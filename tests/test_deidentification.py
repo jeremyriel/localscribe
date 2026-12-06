@@ -133,9 +133,27 @@ def test_replacements_are_explicit_reversible_and_revision_tracked():
               skipped["counts"]["skipped"] == 1)
 
 
+def test_custom_pattern_tokens_use_the_label():
+    with project_root():
+        slug = projects.create_project("Synthetic custom tokens")["slug"]
+        doc_id = projects.add_document(slug, "synthetic.wav", data=b"audio")["id"]
+        doc = sample_transcript()
+        projects.save_transcript(slug, doc_id, doc)
+        report = deidentification.scan(
+            slug, doc_id, doc,
+            flags={name: False for name in deidentification.DEFAULT_FLAGS},
+            custom_patterns=[{"label": "Case number", "pattern": r"\bCASE-\d{5}\b"}],
+        )
+        case = next(item for item in report["items"] if item["label"] == "Case number")
+        doc, _ = deidentification.replace(slug, doc_id, doc, case["id"])
+        check("a custom pattern's token is named from its label, not its internal id",
+              any("[CASE_NUMBER_001]" in str(seg.get("text")) for seg in doc["segments"]))
+
+
 def main() -> int:
     test_custom_patterns_reject_unbounded_backtracking()
     test_replacements_are_explicit_reversible_and_revision_tracked()
+    test_custom_pattern_tokens_use_the_label()
     if FAILURES:
         print(f"\n{len(FAILURES)} check(s) failed: {FAILURES}")
         return 1

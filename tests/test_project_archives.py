@@ -205,12 +205,34 @@ def test_golden_version_one_archive():
               and imported["missing_media_documents"] == ["legacy-doc"])
 
 
+def test_exports_carry_no_local_media_paths():
+    with project_root() as root:
+        slug = projects.create_project("Synthetic paths")["slug"]
+        doc = projects.add_document(slug, "interview.m4a", data=b"synthetic audio")
+        local = "/Users/someone/Research/Study A/media/interview.m4a"
+        projects.update_document(slug, doc["id"], media={"path": local, "filename": "interview.m4a",
+                                                          "container": "m4a"})
+        archive_path = projects.export_project(slug, root, include_media=False)
+        with zipfile.ZipFile(archive_path) as archive:
+            payload = b"".join(archive.read(name) for name in archive.namelist())
+            manifest = json.loads(archive.read(projects.MANIFEST_FILE))
+            document = json.loads(archive.read(f"documents/{doc['id']}/document.json"))
+        check("no absolute media path is written into an archive",
+              b"/Users/someone" not in payload and b"Study A" not in payload)
+        check("the media file name is kept for provenance",
+              document["media"]["path"] == "interview.m4a"
+              and manifest["transcription_provenance"][0]["media"]["path"] == "interview.m4a")
+        check("the local document record is unchanged",
+              projects.load_document(slug, doc["id"])["media"]["path"] == local)
+
+
 def main() -> int:
     tests = [
         test_versioned_export_and_restore,
         test_tampering_is_rejected_before_replace,
         test_legacy_archive_and_unsafe_paths,
         test_golden_version_one_archive,
+        test_exports_carry_no_local_media_paths,
     ]
     for test in tests:
         print(f"\n{test.__name__}")
