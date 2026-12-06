@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{#- Social sharing cards for the documentation site (see assets/social/README.md). -#}
+{% block extrahead %}
+  {%- set card = "https://raw.githubusercontent.com/TRAILblazer-Lab-UIC/localscribe/main/assets/social/cards/" -%}
+  {%- set title = (page.title ~ " · " if page and page.title and not page.is_homepage else "") ~ config.site_name -%}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ config.site_name }}">
+  <meta property="og:title" content="{{ title }}">
+  <meta property="og:description" content="{{ config.site_description }}">
+  <meta property="og:image" content="{{ card }}og-1200x630.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Local Scribe logo and tagline beside a screenshot of the transcript editor">
+  {%- if page and page.canonical_url %}
+  <meta property="og:url" content="{{ page.canonical_url }}">
+  {%- endif %}
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ title }}">
+  <meta name="twitter:description" content="{{ config.site_description }}">
+  <meta name="twitter:image" content="{{ card }}x-1200x675.png">
+{% endblock %}

@@ -17,6 +17,7 @@ edit_uri: edit/main/docs/
 
 theme:
   name: material
+  custom_dir: overrides
   logo: assets/brand/mark.svg
   favicon: assets/brand/mark.svg
   font: false            # no Google Fonts: the site, like the app, makes no third-party font requests
