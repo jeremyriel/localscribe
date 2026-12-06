@@ -878,7 +878,7 @@
 
     // Waveform
     if (peaks.length) {
-      ctx.fillStyle = '#c7d2d4';
+      ctx.fillStyle = '#b9c6d6';
       const first = Math.max(0, Math.floor((view.start / total) * peaks.length));
       const last = Math.min(peaks.length, Math.ceil((view.end / total) * peaks.length));
       for (let index = first; index < last; index += 1) {
@@ -889,12 +889,12 @@
         ctx.fillRect(x, mid - h / 2, Math.max(1, step * 0.85), h);
       }
     } else {
-      ctx.fillStyle = '#e7e5da';
+      ctx.fillStyle = '#dde3ec';
       ctx.fillRect(0, mid - 1, width, 2);
     }
 
     // Segment boundaries, so the ribbon shows the structure of the transcript
-    ctx.strokeStyle = 'rgba(15,118,110,.22)';
+    ctx.strokeStyle = 'rgba(27,58,107,.22)';
     ctx.lineWidth = 1;
     transcript.segments.forEach((seg) => {
       if (seg.start < view.start || seg.start > view.end) return;
@@ -911,7 +911,7 @@
       const x1 = xForTime(Math.max(view.start, active.start));
       const x2 = xForTime(Math.min(view.end, active.end));
       if (x2 > x1) {
-        ctx.fillStyle = 'rgba(15,118,110,.13)';
+        ctx.fillStyle = 'rgba(46,196,166,.16)';
         ctx.fillRect(x1, 0, Math.max(2, x2 - x1), height);
       }
     }

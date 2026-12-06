@@ -26,16 +26,33 @@ LOGO = ROOT / "assets" / "icon" / "icon-1024.png"
 
 W, H = 1280, 640
 
-PAPER = (253, 252, 246, 255)
-LINE = (221, 217, 204, 255)
-INK = (28, 37, 48, 255)
-INK_2 = (65, 76, 89, 255)
-ACCENT = (15, 118, 110, 255)
-ACCENT_SOFT = (223, 238, 236, 255)
+# "Chain of Custody" brand palette (branding/BRAND.md).
+NAVY = (13, 27, 42, 255)
+NAVY_2 = (19, 36, 58, 255)
+LINE = (42, 63, 90, 255)
+INK = (238, 242, 247, 255)
+INK_2 = (169, 182, 196, 255)
+MINT = (46, 196, 166, 255)
 
 FONT_DIR = Path("/System/Library/Fonts/Supplemental")
 TITLE_FONT = FONT_DIR / "Arial Bold.ttf"
 BODY_FONT = FONT_DIR / "Arial.ttf"
+BRAND_WOFF2 = ROOT / "app" / "static" / "fonts" / "SpaceGrotesk-600.woff2"
+
+
+def brand_title_font(size: int) -> ImageFont.FreeTypeFont:
+    """Space Grotesk if fontTools+brotli can unpack the bundled WOFF2, else Arial Bold."""
+    try:
+        import io
+        from fontTools.ttLib import TTFont
+        f = TTFont(str(BRAND_WOFF2))
+        f.flavor = None
+        buf = io.BytesIO()
+        f.save(buf)
+        buf.seek(0)
+        return ImageFont.truetype(buf, size)
+    except Exception:
+        return font(TITLE_FONT, size)
 
 
 def font(path: Path, size: int) -> ImageFont.FreeTypeFont:
@@ -60,50 +77,40 @@ def wrap_to_width(draw: ImageDraw.ImageDraw, text: str, fnt: ImageFont.FreeTypeF
 
 
 def main() -> int:
-    img = Image.new("RGB", (W, H), PAPER)
+    img = Image.new("RGB", (W, H), NAVY)
     d = ImageDraw.Draw(img)
 
-    # Thin accent rule along the top edge.
-    d.rectangle([0, 0, W, 6], fill=ACCENT)
+    # Mint rule along the bottom edge, echoing the README banner.
+    d.rectangle([0, H - 8, W, H], fill=MINT)
 
-    # ---- logo, left side, on a soft rounded card ---------------------
-    card_size = 400
-    card_x, card_y = 84, (H - card_size) // 2
-    d.rounded_rectangle(
-        [card_x, card_y, card_x + card_size, card_y + card_size],
-        radius=28, fill=ACCENT_SOFT, outline=LINE, width=2,
-    )
+    # ---- logo, left side ----------------------------------------------
+    card_size = 360
+    card_x, card_y = 96, (H - card_size) // 2 - 4
+    d.rounded_rectangle([card_x - 2, card_y - 2, card_x + card_size + 2, card_y + card_size + 2],
+                        radius=84, fill=LINE)
     logo = Image.open(LOGO).convert("RGBA")
-    pad = 44
-    inner = card_size - pad * 2
-    logo = logo.resize((inner, inner), Image.LANCZOS)
-    img.paste(logo, (card_x + pad, card_y + pad), logo)
+    # icon-1024.png has a 4% transparent margin; crop it so the tile is full-bleed.
+    m = int(logo.width * 0.04)
+    logo = logo.crop((m, m, logo.width - m, logo.height - m)).resize((card_size, card_size), Image.LANCZOS)
+    img.paste(logo, (card_x, card_y), logo)
 
     # ---- text, right side ----------------------------------------------
-    text_x = card_x + card_size + 72
-    text_max_width = W - text_x - 72
+    text_x = card_x + card_size + 76
+    text_max_width = W - text_x - 70
 
-    title_fnt = font(TITLE_FONT, 76)
-    d.text((text_x, 168), "Local Scribe", font=title_fnt, fill=INK)
+    d.text((text_x, 150), "Local Scribe", font=brand_title_font(92), fill=INK)
 
-    tag_fnt = font(BODY_FONT, 33)
-    tagline = (
-        "Free and open-source AI-based automated audio transcription in many "
-        "languages, English translation, captioning, and easy transcript "
-        "review and editing software for researchers."
-    )
-    lines = wrap_to_width(d, tagline, tag_fnt, text_max_width)
-    y = 268
-    line_h = 46
-    for line in lines:
+    tag_fnt = font(BODY_FONT, 34)
+    tagline = ("Free, open-source AI transcription, translation and transcript "
+               "review for researchers. Runs entirely on your own computer.")
+    y = 278
+    for line in wrap_to_width(d, tagline, tag_fnt, text_max_width):
         d.text((text_x, y), line, font=tag_fnt, fill=INK_2)
-        y += line_h
+        y += 48
 
-    # Small footer chip: offline / local-first badge.
-    chip_fnt = font(BODY_FONT, 26)
-    chip_text = "Runs entirely on your machine — offline, private, open-source"
-    y += 20
-    d.text((text_x, y), chip_text, font=chip_fnt, fill=ACCENT)
+    chip_fnt = font(TITLE_FONT, 26)
+    y += 26
+    d.text((text_x, y), "Full data custody  ·  Zero uploads  ·  UIC TRAILblazer Lab", font=chip_fnt, fill=MINT)
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     out_path = OUT_DIR / "social-preview.png"

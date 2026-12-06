@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Local Scribe">
+  <title>Local Scribe</title>
+  <desc>A padlock holding a sound waveform: recordings stay locked on your own computer.</desc>
+  <rect width="64" height="64" rx="14" fill="#0d1b2a"/>
+  <path d="M22 29 V21 a10 10 0 0 1 20 0 V29" fill="none" stroke="#2ec4a6" stroke-width="5"/>
+  <rect x="13" y="28" width="38" height="26" rx="5" fill="#2ec4a6"/>
+  <rect x="19.1" y="38.5" width="2.8" height="5" rx="1.4" fill="#0d1b2a"/><rect x="23.6" y="36" width="2.8" height="10" rx="1.4" fill="#0d1b2a"/><rect x="28.1" y="33.5" width="2.8" height="15" rx="1.4" fill="#0d1b2a"/><rect x="32.6" y="37" width="2.8" height="8" rx="1.4" fill="#0d1b2a"/><rect x="37.1" y="35" width="2.8" height="12" rx="1.4" fill="#0d1b2a"/><rect x="41.6" y="38.5" width="2.8" height="5" rx="1.4" fill="#0d1b2a"/>
+</svg>
