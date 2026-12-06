@@ -31,6 +31,10 @@
   --ink-2: #33414f;
   --ink-3: #52606d;
   --line: #d5dce6;
+  /* Boundaries of form controls (inputs, selects, textareas, steppers) must
+     reach 3:1 against the surfaces they sit on (WCAG 1.4.11); --line is a
+     decorative divider and does not. */
+  --field-line: #6f7b88;
   --line-2: #e6ebf2;
   --accent: #1b3a6b;
   --accent-dark: #122a50;
@@ -38,7 +42,7 @@
   --mint: #2ec4a6;
   --mint-soft: #dcf5ef;
   --navy: #0d1b2a;
-  --warn: #9a5b00;
+  --warn: #935700;
   --warn-soft: #fdf3e2;
   --error: #a32020;
   --error-soft: #fdeceb;
@@ -84,6 +88,13 @@ h3 { font-size: 1rem; }
 p { margin: 0 0 .75rem; }
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
+/* Links in running text are underlined, so they are not told apart from the
+   surrounding text by colour alone (WCAG 1.4.1). Class-styled links (buttons,
+   navigation, cards, badges) are components and identify themselves. */
+a:not([class]) { text-decoration: underline; text-underline-offset: .15em; }
+a:not([class]):hover { text-decoration-thickness: 2px; }
+.section-nav a, .tool-links a { text-decoration: none; }
+.section-nav a:hover, .tool-links a:hover { text-decoration: underline; }
 code, kbd, pre { font-family: var(--mono); font-size: .85em; }
 kbd {
   background: var(--surface-2); border: 1px solid var(--line);
@@ -215,8 +226,8 @@ body.console-open .page { padding-bottom: calc(var(--console-h) + 2rem); }
 .card-note { color: var(--ink-3); font-size: .85rem; }
 
 .grid { display: grid; gap: 1rem; }
-.grid-2 { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
-.grid-3 { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.grid-2 { grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); }
+.grid-3 { grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); }
 .row { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; }
 .row-end { justify-content: flex-end; }
 .spacer { flex: 1 1 auto; }
@@ -245,6 +256,8 @@ body.console-open .page { padding-bottom: calc(var(--console-h) + 2rem); }
 .btn-quiet { background: transparent; border-color: transparent; color: var(--ink-2); }
 .btn-quiet:hover { background: var(--surface-2); }
 .btn-small { padding: .3rem .6rem; font-size: .84rem; }
+/* At 320 CSS px (400% zoom) a one-line label can be wider than the screen. */
+@media (max-width: 480px) { .btn { white-space: normal; max-width: 100%; } }
 .btn-big {
   padding: .8rem 1.5rem; font-size: 1.02rem; border-radius: 8px;
 }
@@ -270,13 +283,18 @@ body.console-open .page { padding-bottom: calc(var(--console-h) + 2rem); }
 label { font-size: .86rem; font-weight: 550; color: var(--ink-2); }
 input[type=text], input[type=number], input[type=search], select, textarea {
   width: 100%; padding: .45rem .6rem; font: inherit;
-  border: 1px solid var(--line); border-radius: var(--radius-s);
+  border: 1px solid var(--field-line); border-radius: var(--radius-s);
   background: var(--surface); color: var(--ink);
 }
 input:focus-visible, select:focus-visible, textarea:focus-visible,
-button:focus-visible, [contenteditable]:focus-visible, a:focus-visible {
-  outline: 2px solid var(--accent); outline-offset: 1px;
+button:focus-visible, [contenteditable]:focus-visible, a:focus-visible,
+summary:focus-visible, audio:focus-visible, [tabindex]:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 2px;
 }
+/* The native player's own controls take focus inside its shadow tree, so the
+   host only matches :focus-within; ring the whole player instead. */
+audio:focus, audio:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+input[type=checkbox], input[type=radio] { accent-color: var(--accent); }
 textarea { resize: vertical; min-height: 4.5rem; font-family: var(--sans); }
 .field { margin-bottom: .85rem; }
 .field > label { display: block; margin-bottom: .25rem; }
@@ -331,7 +349,9 @@ input[type=range] { width: 100%; accent-color: var(--accent); }
 .notice-err { border-left-color: var(--error); background: var(--error-soft); }
 .notice-ok { border-left-color: var(--ok); background: var(--ok-soft); }
 .notice-info { border-left-color: var(--accent); background: var(--accent-soft); }
-.notice strong { display: block; margin-bottom: .15rem; }
+/* Only a notice's leading <strong> is its heading; bold words later in the
+   text stay inline (the About disclaimer broke mid-sentence otherwise). */
+.notice > strong:first-child { display: block; margin-bottom: .15rem; }
 
 .empty {
   text-align: center; padding: 2.5rem 1rem; color: var(--ink-3);
@@ -351,11 +371,11 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 
 dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: .3rem .9rem; }
 dt { color: var(--ink-3); font-size: .82rem; }
-dd { margin: 0; font-size: .86rem; font-variant-numeric: tabular-nums; }
+dd { margin: 0; font-size: .86rem; font-variant-numeric: tabular-nums; min-width: 0; overflow-wrap: anywhere; }
 
 /* ------------------------------------------------------------ project grid */
 
-.proj-grid { display: grid; gap: .9rem; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); }
+.proj-grid { display: grid; gap: .9rem; grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr)); }
 .proj-card {
   display: flex; flex-direction: column; gap: .5rem;
   background: var(--surface); border: 1px solid var(--line);
@@ -385,8 +405,9 @@ dd { margin: 0; font-size: .86rem; font-variant-numeric: tabular-nums; }
 
 /* ------------------------------------------------------- document editor */
 
-.editor-layout { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr) 300px; }
-@media (max-width: 1000px) { .editor-layout { grid-template-columns: 1fr; } }
+.editor-layout { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr) 18.75rem; }
+@media (max-width: 1000px) { .editor-layout { grid-template-columns: minmax(0, 1fr); } }
+.side-panel .btn { white-space: normal; text-align: left; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -446,7 +467,7 @@ canvas.ribbon:focus-visible {
 
 .speaker-card .stepper {
   display: inline-flex; align-items: stretch;
-  border: 1px solid var(--line); border-radius: var(--radius-s);
+  border: 1px solid var(--field-line); border-radius: var(--radius-s);
   overflow: hidden; background: var(--surface);
 }
 .stepper button {
@@ -548,7 +569,7 @@ canvas.ribbon:focus-visible {
 .review-counts { color: var(--ink-3); font-size: .73rem; }
 .review-counts span { white-space: nowrap; }
 .review-items { display: flex; flex-direction: column; gap: .25rem; margin: .55rem 0 0; padding: 0; list-style: none; }
-.review-item { display: flex; align-items: center; gap: .45rem; min-width: 0; padding: .3rem .4rem; border-radius: 4px; background: var(--surface); }
+.review-item { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; min-width: 0; padding: .3rem .4rem; border-radius: 4px; background: var(--surface); }
 .review-item-text { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .review-item .btn { flex: 0 0 auto; }
 .workflow-stages { display: flex; flex-wrap: wrap; gap: .35rem; padding: 0; margin: .5rem 0 1rem; list-style: none; }
@@ -560,8 +581,12 @@ canvas.ribbon:focus-visible {
 .validation-history { margin-top: .65rem; font-size: .78rem; }
 .validation-history ol { display: flex; flex-direction: column; gap: .45rem; padding-left: 1.2rem; }
 .seg {
-  display: grid; grid-template-columns: 92px minmax(0, 1fr);
-  gap: .7rem; padding: .55rem .6rem;
+  /* Flex, not a fixed 92px grid column: the time column is sized in em, so it
+     grows with the transcript text size and the Lexend font, its tool buttons
+     wrap inside it, and on a narrow window the text moves below it instead of
+     the buttons spilling over the text. */
+  display: flex; flex-wrap: wrap; align-items: flex-start;
+  gap: .4rem .7rem; padding: .55rem .6rem;
   border: 1px solid var(--line-2); border-radius: var(--radius-s);
   background: var(--surface);
 }
@@ -573,21 +598,22 @@ canvas.ribbon:focus-visible {
 
 .seg-time {
   display: flex; flex-direction: column; gap: .25rem; align-items: flex-start;
+  flex: 1 0 6.6em; min-width: 0; max-width: 100%;
 }
 .seg-stamp {
-  font-family: var(--mono); font-size: .76rem; color: var(--accent-dark);
+  font-family: var(--mono); font-size: .76em; color: var(--accent-dark);
   background: none; border: 0; padding: 0; cursor: pointer; font-weight: 600;
 }
 .seg-stamp:hover { text-decoration: underline; }
-.seg-dur { font-size: .7rem; color: var(--ink-3); font-variant-numeric: tabular-nums; }
-.seg-tools { display: flex; gap: .15rem; }
+.seg-dur { font-size: .7em; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.seg-tools { display: flex; flex-wrap: wrap; gap: .2rem; max-width: 100%; }
 .seg-tools button {
   border: 1px solid var(--line-2); background: var(--surface); cursor: pointer;
-  border-radius: 4px; font-size: .68rem; padding: .1rem .3rem; color: var(--ink-2);
+  border-radius: 4px; font-size: .68em; padding: .1rem .3rem; color: var(--ink-2);
 }
 .seg-tools button:hover { background: var(--surface-2); }
 
-.seg-body { min-width: 0; }
+.seg-body { flex: 999 1 15em; min-width: 0; }
 .seg-speaker {
   width: 100%; max-width: 220px; margin-bottom: .3rem;
   font-size: .78rem; padding: .2rem .4rem;
@@ -607,7 +633,7 @@ canvas.ribbon:focus-visible {
 /* Word spans: click to hear, tinted when the model was unsure */
 .w { cursor: pointer; border-radius: 3px; padding: 0 .02em; }
 .w:hover { background: var(--accent-soft); box-shadow: 0 0 0 1px #c5d3ea; }
-.w.low { background: #fdf0d8; box-shadow: inset 0 -2px 0 #e6b455; }
+.w.low { background: #fdf0d8; box-shadow: inset 0 -2px 0 #9c6a0a; }
 .w.playing { background: var(--accent); color: #fff; }
 .seg-text.editing .w { cursor: text; }
 
@@ -770,7 +796,7 @@ canvas.ribbon:focus-visible {
 
 .sticky-actions {
   position: sticky; bottom: 0; z-index: 25;
-  display: flex; gap: .6rem; align-items: center;
+  display: flex; flex-wrap: wrap; gap: .6rem; align-items: center;
   padding: .75rem 1rem; margin-top: 1rem;
   background: rgba(245, 247, 251, .95); backdrop-filter: blur(6px);
   border: 1px solid var(--line); border-radius: var(--radius);
@@ -837,10 +863,12 @@ body.console-open .sticky-actions { bottom: calc(var(--console-h) + .5rem); }
 .console-tools .btn-quiet { color: #a9b8c6; }
 .console-tools .btn-quiet:hover { background: #1c2733; color: #fff; }
 .console-tools select {
-  background: #1a2330; color: #d8e0e8; border-color: #2b3847;
+  background: #1a2330; color: #d8e0e8; border-color: #6b7d90;
   font-size: .78rem; padding: .2rem .4rem; width: auto;
 }
 .console-tools .chk { color: #a9b8c6; font-size: .78rem; }
+/* The accent focus ring is invisible on the dark console; mint is >= 7:1 here. */
+.console :focus-visible { outline-color: var(--mint); }
 
 .console-meters {
   display: flex; gap: 1.1rem; flex-wrap: wrap;
@@ -859,11 +887,11 @@ body.console-open .sticky-actions { bottom: calc(var(--console-h) + .5rem); }
   font-family: var(--mono); font-size: .765rem; line-height: 1.5;
 }
 .console-log li { display: flex; gap: .6rem; padding: .04rem 0; white-space: pre-wrap; }
-.console-log .ts { color: #5d6b7a; flex: 0 0 auto; }
+.console-log .ts { color: #8696a7; flex: 0 0 auto; }
 .console-log .lv { flex: 0 0 4.2rem; text-transform: uppercase; font-size: .66rem; padding-top: .12rem; }
 .console-log .msg { flex: 1 1 auto; overflow-wrap: anywhere; }
 .console-log .kv { color: #7c8b9a; }
-.lv-debug { color: #64748b; } .l-debug .msg { color: #94a3b8; }
+.lv-debug { color: #8b9bb0; } .l-debug .msg { color: #94a3b8; }
 .lv-info { color: #60a5fa; }
 .lv-step { color: var(--mint); } .l-step .msg { color: #eafaf7; font-weight: 600; }
 .lv-stat { color: #a78bfa; } .l-stat .msg { color: #ddd6fe; }

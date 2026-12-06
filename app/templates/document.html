@@ -102,11 +102,11 @@
           <button type="button" class="btn btn-small" id="btn-play"
                   aria-label="Play audio">Play</button>
           <button type="button" class="btn btn-small btn-quiet" id="btn-back"
-                  aria-label="Back 2 seconds">&minus;2s</button>
+                  aria-label="&minus;2s, back 2 seconds">&minus;2s</button>
           <button type="button" class="btn btn-small btn-quiet" id="btn-fwd"
-                  aria-label="Forward 2 seconds">+2s</button>
+                  aria-label="+2s, forward 2 seconds">+2s</button>
           <button type="button" class="btn btn-small btn-quiet" id="btn-replay"
-                  aria-label="Replay the current segment">Replay segment</button>
+                  title="Replay the current segment">Replay segment</button>
           <label class="chk" title="Loop the segment you are editing">
             <input type="checkbox" id="loop-seg"> Loop segment
           </label>
@@ -146,7 +146,7 @@
         <button type="button" class="btn btn-small btn-quiet" id="zoom-in"
                 aria-label="Zoom waveform in" title="Zoom in (+)">+</button>
         <button type="button" class="btn btn-small btn-quiet" id="zoom-fit"
-                aria-label="Show full waveform">Fit</button>
+                aria-label="Fit the full waveform">Fit</button>
         <span class="small muted" id="zoom-level" aria-live="polite">Full recording</span>
       </div>
       <div class="ribbon-wrap">
@@ -165,10 +165,10 @@
         <div class="spacer"></div>
         <div class="text-size" role="group" aria-label="Transcript text size">
           <button type="button" class="btn btn-small btn-quiet" id="text-smaller"
-                  aria-label="Decrease transcript text size" title="Smaller text">A&minus;</button>
+                  aria-label="A&minus;, smaller transcript text" title="Smaller text">A&minus;</button>
           <output id="text-size-value" aria-live="polite">{{ editor_text_size }}%</output>
           <button type="button" class="btn btn-small btn-quiet" id="text-larger"
-                  aria-label="Increase transcript text size" title="Larger text">A+</button>
+                  aria-label="A+, larger transcript text" title="Larger text">A+</button>
         </div>
         <button type="button" class="btn btn-small btn-quiet" id="find-toggle"
                 title="Find and replace (Ctrl+F)">Find</button>
@@ -412,7 +412,7 @@
           </p>
           <div class="legend">
             {% if show_confidence %}
-            <span><span class="swatch" style="background:#fdf0d8;box-shadow:inset 0 -2px 0 #e6b455"></span>
+            <span><span class="swatch" style="background:#fdf0d8;box-shadow:inset 0 -2px 0 #9c6a0a"></span>
               low model confidence (below {{ (low_confidence * 100) | int }}%)</span>
             {% endif %}
             <span><span class="swatch" style="background:var(--accent-soft)"></span> currently playing</span>

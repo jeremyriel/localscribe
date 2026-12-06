@@ -136,6 +136,9 @@ def test_focus_scaling_contrast_and_motion_preferences():
     check("forced-colors mode preserves focus and control boundaries",
           "@media (forced-colors: active)" in css
           and "outline: 3px solid Highlight" in css)
+    check("only a notice's leading <strong> becomes a block heading (bold words stay inline)",
+          ".notice > strong:first-child" in css
+          and not re.search(r"\.notice strong\s*\{[^}]*display:\s*block", css))
     check("reduced-motion preference is respected",
           "@media (prefers-reduced-motion: reduce)" in css)
 
@@ -147,6 +150,146 @@ def test_focus_scaling_contrast_and_motion_preferences():
           f"ink-3={ink}, surfaces={surfaces}")
 
 
+def _rule(css: str, selector: str) -> str:
+    """The declarations of the first rule whose selector list is exactly `selector`."""
+    match = re.search(rf"(?:^|\}}|\n)\s*{re.escape(selector)}\s*\{{([^}}]*)\}}", css)
+    return match.group(1) if match else ""
+
+
+def _rule_color(css: str, selector: str, prop: str = "color") -> str | None:
+    match = re.search(rf"(?<![-\w]){prop}:\s*(#[0-9a-fA-F]{{6}})", _rule(css, selector))
+    return match.group(1) if match else None
+
+
+TEXT_TOKENS = ("ink", "ink-2", "ink-3", "accent", "accent-dark", "warn", "error", "ok")
+SURFACES = ("paper", "surface", "surface-2",
+            "accent-soft", "warn-soft", "error-soft", "ok-soft")
+CONSOLE_BG = ("#111820", "#0d131a")
+
+
+def test_text_contrast_matrix():
+    """WCAG 1.4.3: every text token on every surface it can appear on, at 4.5:1."""
+    css = CSS.read_text(encoding="utf-8")
+    failures = []
+    for fg in TEXT_TOKENS:
+        for bg in SURFACES:
+            a, b = _color(css, fg), _color(css, bg)
+            if not (a and b) or _contrast(a, b) < 4.5:
+                failures.append(f"{fg} on {bg}: "
+                                f"{_contrast(a, b):.2f}" if a and b else f"{fg}/{bg} missing")
+    check(f"{len(TEXT_TOKENS)} text tokens x {len(SURFACES)} surfaces reach 4.5:1",
+          not failures, "; ".join(failures))
+
+    white = "#ffffff"
+    filled = {name: _color(css, name) for name in ("accent", "accent-dark", "error")}
+    check("white text on accent, accent-dark (btn-primary) and error fills reaches 4.5:1",
+          all(colour and _contrast(white, colour) >= 4.5 for colour in filled.values()),
+          str({k: round(_contrast(white, v), 2) for k, v in filled.items() if v}))
+    check("btn-primary is white on the accent token",
+          "var(--accent)" in _rule(css, ".btn-primary") and "#fff" in _rule(css, ".btn-primary"))
+
+    from app.transcript import PALETTE
+    paper, surface = _color(css, "paper"), _color(css, "surface")
+    weak = [colour for colour in PALETTE
+            if min(_contrast(colour, paper), _contrast(colour, surface),
+                   _contrast(colour, white)) < 4.5]
+    check("speaker palette colours work as text on light surfaces and behind white text",
+          not weak, str(weak))
+
+
+def test_dark_console_contrast():
+    css = CSS.read_text(encoding="utf-8")
+    selectors = (".console", ".console-head h2", ".console-tools .btn-quiet",
+                 ".console-tools .chk", ".meter-label", ".meter-value",
+                 ".console-log .ts", ".console-log .kv", ".lv-debug", ".lv-info",
+                 ".lv-stat", ".lv-warn", ".lv-error", ".lv-success")
+    failures = []
+    for selector in selectors:
+        colour = _rule_color(css, selector)
+        if not colour:
+            failures.append(f"{selector}: no colour found")
+        elif min(_contrast(colour, bg) for bg in CONSOLE_BG) < 4.5:
+            failures.append(f"{selector} {colour}: "
+                            f"{min(_contrast(colour, bg) for bg in CONSOLE_BG):.2f}")
+    status = re.search(r"\.console-status \{[^}]*background: (#[0-9a-f]{6}); color: (#[0-9a-f]{6})", css)
+    if not status or _contrast(status.group(1), status.group(2)) < 4.5:
+        failures.append("console-status pill")
+    check("console text colours reach 4.5:1 on the dark console", not failures,
+          "; ".join(failures))
+
+
+def test_non_text_contrast():
+    """WCAG 1.4.11: control boundaries and focus indicators at 3:1."""
+    css = CSS.read_text(encoding="utf-8")
+    field = _color(css, "field-line")
+    light = [_color(css, name) for name in ("paper", "surface", "surface-2")]
+    check("--field-line reaches 3:1 on paper, surface and surface-2",
+          bool(field and all(bg and _contrast(field, bg) >= 3 for bg in light)),
+          f"field-line={field}")
+    fields = _rule(css, "input[type=text], input[type=number], input[type=search], select, textarea")
+    check("inputs, selects and textareas draw their border with --field-line",
+          "border: 1px solid var(--field-line)" in fields)
+    check("the speaker-count stepper uses --field-line",
+          "var(--field-line)" in _rule(css, ".speaker-card .stepper"))
+    check("checkboxes and radios use the accent colour",
+          "accent-color: var(--accent)" in _rule(css, "input[type=checkbox], input[type=radio]"))
+
+    focus = re.search(r"button:focus-visible[^{]*\{\s*outline: (\d)px solid var\(--(\w[\w-]*)\)", css)
+    ring = focus and _color(css, focus.group(2))
+    surfaces = [_color(css, name) for name in ("paper", "surface", "surface-2", "accent-soft")]
+    check("focus ring is at least 2px and reaches 3:1 on every light surface",
+          bool(focus and int(focus.group(1)) >= 2 and ring
+               and all(bg and _contrast(ring, bg) >= 3 for bg in surfaces)),
+          f"ring={ring}")
+    check("focus ring covers summaries, the audio player and tabindex widgets",
+          "summary:focus-visible" in css and "audio:focus-within" in css
+          and "[tabindex]:focus-visible" in css)
+    mint = _color(css, "mint")
+    check("console focus ring switches to mint, 3:1 on the dark console",
+          ".console :focus-visible { outline-color: var(--mint); }" in css
+          and bool(mint and all(_contrast(mint, bg) >= 3 for bg in CONSOLE_BG)))
+    select_border = _rule_color(css, ".console-tools select", "border-color")
+    check("console select boundary reaches 3:1",
+          bool(select_border and all(_contrast(select_border, bg) >= 3 for bg in CONSOLE_BG)),
+          f"border={select_border}")
+    low = re.search(r"\.w\.low \{ background: (#[0-9a-f]{6}); box-shadow: inset 0 -2px 0 (#[0-9a-f]{6})", css)
+    check("the low-confidence word underline reaches 3:1 against its tint",
+          bool(low and _contrast(low.group(1), low.group(2)) >= 3))
+
+
+def test_resize_and_reflow_rules():
+    css = CSS.read_text(encoding="utf-8")
+    check("segment time column is sized in em and its tools wrap (1.4.4)",
+          "flex: 1 0 6.6em" in _rule(css, ".seg-time")
+          and "flex-wrap: wrap" in _rule(css, ".seg-tools")
+          and "font-size: .68em" in _rule(css, ".seg-tools button")
+          and "grid-template-columns: 92px" not in css)
+    check("auto-fit grids never demand more than the viewport (1.4.10)",
+          not re.search(r"minmax\((?!min\()\d+px", css))
+    check("in-text links are underlined, not distinguished by colour alone (1.4.1)",
+          "a:not([class]) { text-decoration: underline" in css)
+
+
+def test_bundled_fonts_and_text_size_controls():
+    css = CSS.read_text(encoding="utf-8")
+    document = DOCUMENT.read_text(encoding="utf-8")
+    faces = dict(re.findall(
+        r'@font-face\s*\{[^}]*font-family:\s*"([^"]+)"[^}]*src:\s*url\("([^"]+)"\)', css))
+    for family, path in (("Space Grotesk", "/static/fonts/SpaceGrotesk-600.woff2"),
+                         ("Lexend", "/static/fonts/Lexend-Variable.woff2")):
+        check(f"{family} @font-face loads the bundled local file",
+              faces.get(family) == path
+              and (ROOT / "app" / path.lstrip("/")).is_file(), str(faces.get(family)))
+    for button, visible in (("text-smaller", "A&minus;"), ("text-larger", "A+")):
+        match = re.search(rf'id="{button}"\s+aria-label="([^"]+)"[^>]*>([^<]+)</button>', document)
+        check(f"#{button} has an accessible name that starts with its visible text",
+              bool(match and match.group(2).strip() == visible
+                   and match.group(1).startswith(visible) and len(match.group(1)) > 10))
+    check("the text-size readout is a live output inside a named group",
+          'role="group" aria-label="Transcript text size"' in document
+          and '<output id="text-size-value" aria-live="polite">' in document)
+
+
 def main() -> int:
     for test in (
         test_landmarks_and_keyboard_entry,
@@ -154,6 +297,11 @@ def main() -> int:
         test_settings_save_controls_stay_reachable,
         test_keyboard_speaker_workflow_and_color_cues,
         test_focus_scaling_contrast_and_motion_preferences,
+        test_text_contrast_matrix,
+        test_dark_console_contrast,
+        test_non_text_contrast,
+        test_resize_and_reflow_rules,
+        test_bundled_fonts_and_text_size_controls,
     ):
         print(f"\n{test.__name__}")
         test()

@@ -62,3 +62,18 @@ jobs:
         run: |
           node tests/test_playback.js
           node tests/test_history_filter.js
+
+  wcag:
+    # Dynamic WCAG 2.1 AA audit: axe-core (vendored in tests/vendor) plus
+    # reflow, overlap and keyboard-focus checks in headless Chromium.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install runtime and test dependencies
+        run: python3 -m pip install -r requirements-dev.txt
+      - name: Install Playwright and Chromium
+        run: |
+          python3 -m pip install playwright
+          python3 -m playwright install --with-deps chromium
+      - name: Run the WCAG 2.1 AA audit
+        run: LS_REQUIRE_WCAG=1 python3 -m tests.test_wcag
