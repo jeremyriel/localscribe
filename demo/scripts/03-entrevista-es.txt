@@ -1,0 +1,9 @@
+# Synthetic demo recording 3 of 3: Spanish, for the Translate to English demo.
+@title Estudio del Jardín Comunitario, entrevista 7
+INT | Paulina | Gracias por participar en esta entrevista sobre el jardín comunitario. ¿Cómo empezó a participar en el jardín?
+P1 | Eddy (Spanish (Mexico)) | Empecé hace dos años. Mi vecina me invitó a una reunión y desde entonces voy todos los sábados.
+INT | Paulina | ¿Qué es lo que más le gusta del jardín?
+P1 | Eddy (Spanish (Mexico)) | Me gusta compartir semillas con otras familias. Cultivamos chiles, cilantro y tomates, y los niños aprenden mucho sobre la naturaleza.
+INT | Paulina | ¿Ha tenido alguna dificultad?
+P1 | Eddy (Spanish (Mexico)) | A veces falta agua en el verano, pero trabajamos juntos para resolverlo. El jardín nos ha unido como comunidad.
+INT | Paulina | Muchas gracias por su tiempo.
