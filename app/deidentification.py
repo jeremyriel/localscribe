@@ -318,7 +318,12 @@ def replace(slug: str, doc_id: str, doc: dict, item_id: str) -> tuple[dict, dict
     original = str(item.get("text") or "")
     if start < 0 or end > len(text) or text[start:end] != original:
         raise ValueError("This finding is stale; scan the transcript again.")
-    stem = re.sub(r"[^A-Z0-9]+", "_", str(item.get("category") or "CUSTOM").upper())
+    # Built-in categories name their own token ([EMAIL_001]); a custom pattern's
+    # category is an internal id, so its token comes from the reviewer's label
+    # instead ("Name" -> [NAME_001]).
+    category = str(item.get("category") or "CUSTOM")
+    basis = str(item.get("label") or "CUSTOM") if category.startswith("custom:") else category
+    stem = re.sub(r"[^A-Z0-9]+", "_", basis.upper()).strip("_")[:24] or "CUSTOM"
     count = sum(
         str(row.get("replacement") or "").startswith(f"[{stem}_")
         for row in state["replacements"]
