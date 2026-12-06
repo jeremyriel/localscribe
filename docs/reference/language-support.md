@@ -1,5 +1,7 @@
 # Language support boundary
 
+How-to instructions are in [Languages and translation](../guides/languages-and-translation.md).
+
 Whisper models labeled **multilingual** can recognize many languages. That
 catalogue label describes model capability; it is not a claim that Local Scribe
 has validated the full application workflow for those languages.

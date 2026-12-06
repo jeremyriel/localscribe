@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: >-
+  If you use Local Scribe in your research, please cite it as below.
+  A citation is appreciated but not required.
+type: software
+title: "Local Scribe: offline AI transcription and transcript review for researchers"
+abstract: >-
+  Local Scribe is free, open-source software that transcribes audio and video
+  recordings with OpenAI Whisper models entirely on the researcher's own
+  computer, translates speech to English, and provides a review workbench for
+  correcting, speaker-tagging, de-identifying and exporting transcripts without
+  sending protected data to a third party.
+authors:
+  - family-names: Riel
+    given-names: Jeremy
+    affiliation: "TRAILblazer Lab, University of Illinois Chicago"
+    website: "https://www.trailblazerlab.org"
+version: "1.02"
+date-released: "2026-11-05"
+license: MIT
+repository-code: "https://github.com/jeremyriel/localscribe"
+url: "https://github.com/jeremyriel/localscribe"
+keywords:
+  - transcription
+  - qualitative research
+  - speech recognition
+  - Whisper
+  - data privacy
+  - human subjects research
+  - offline
