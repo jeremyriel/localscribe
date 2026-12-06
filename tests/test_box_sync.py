@@ -45,7 +45,9 @@ def check(label: str, condition: bool, detail: str = "") -> None:
 @contextmanager
 def backup_context(*, classification="no_phi", offline_lock=False, configure=True):
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
-        root = Path(tmp)
+        # Resolve once: on macOS the temp dir is under /var, a symlink to /private/var,
+        # and the app stores resolved destination paths.
+        root = Path(tmp).resolve()
         projects_root = root / "projects"
         logs = root / "logs"
         destination = root / "Box Sync [Box Health - Synthetic]"
